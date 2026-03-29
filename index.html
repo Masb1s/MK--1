@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>FizzBuzz</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #1e1e1e; color: #e0e0e0; }
+        .container { max-width: 500px; margin: 0 auto; }
+        input { padding: 8px; width: 100px; margin-right: 10px; }
+        button { padding: 8px 12px; cursor: pointer; }
+        pre { background: #2b2b2b; padding: 10px; border-radius: 4px; white-space: pre-wrap; }
+        .error { color: #ff6b6b; margin-top: 8px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Завдання 1 — FizzBuzz</h1>
+
+    <label for="nInput">Введіть n:</label>
+    <input id="nInput" type="number" min="1" />
+    <button id="runBtn">Запустити</button>
+
+    <div class="error" id="error"></div>
+    <h3>Результат:</h3>
+    <pre id="output"></pre>
+</div>
+
+<script>
+    function fizzBuzz(n) {
+        if (typeof n !== "number" || !Number.isInteger(n) || n < 1) {
+            return [];
+        }
+
+        const result = [];
+
+        for (let i = 1; i <= n; i++) {
+            if (i % 15 === 0) {
+                result.push("FizzBuzz");
+            } else if (i % 3 === 0) {
+                result.push("Fizz");
+            } else if (i % 5 === 0) {
+                result.push("Buzz");
+            } else {
+                result.push(String(i));
+            }
+        }
+
+        return result;
+    }
+
+    const nInput = document.getElementById("nInput");
+    const runBtn = document.getElementById("runBtn");
+    const output = document.getElementById("output");
+    const error = document.getElementById("error");
+
+    runBtn.addEventListener("click", () => {
+        error.textContent = "";
+        output.textContent = "";
+
+        const n = Number(nInput.value);
+
+        if (!Number.isInteger(n) || n < 1) {
+            error.textContent = "n має бути цілим числом ≥ 1";
+            return;
+        }
+
+        const result = fizzBuzz(n);
+        output.textContent = JSON.stringify(result, null, 2);
+    });
+</script>
+</body>
+</html>
