@@ -1,7 +1,6 @@
 function fizzBuzz(n) {
-    // Перевірка крайніх випадків
     if (typeof n !== "number" || !Number.isInteger(n) || n < 1) {
-        return []; // Повертаємо порожній масив, якщо n некоректне
+        return [];
     }
 
     const result = [];
